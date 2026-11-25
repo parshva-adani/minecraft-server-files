@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Public Treasury — Inventory</title>
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"></div>
+    <div>
+      <h1>Public Treasury</h1>
+      <p class="sub" id="freshness">Loading…</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="stock" aria-selected="true">Stock</button>
+    <button role="tab" data-tab="chests">Chests</button>
+    <button role="tab" data-tab="moves">Movements</button>
+    <button role="tab" data-tab="flags">Flags <span class="pill" id="flagCount"></span></button>
+    <button id="lockBtn" class="lockbtn" title="Forget the passphrase on this device" hidden>Lock</button>
+  </nav>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<main>
+  <section class="panel" data-panel="stock">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search items…" autocomplete="off">
+      <div class="seg" id="stockFilter">
+        <button data-f="all" class="on">All</button>
+        <button data-f="process">In process</button>
+        <button data-f="shulker">In shulkers</button>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table class="grid" id="stockTable">
+        <thead><tr>
+          <th data-k="name">Item</th>
+          <th data-k="stored" class="num">Stored</th>
+          <th data-k="stacks" class="num">Stacks</th>
+          <th data-k="in_process" class="num">In process</th>
+          <th data-k="in_shulkers" class="num">In shulkers</th>
+          <th data-k="nloc" class="num">Chests</th>
+          <th data-k="delta" class="num">Change</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="chests" hidden>
+    <div class="toolbar">
+      <div class="seg" id="mapMode">
+        <button data-m="layers" class="on">All layers</button>
+        <button data-m="single">One layer</button>
+        <button data-m="iso">Isometric</button>
+      </div>
+      <input id="find" type="search" placeholder="Highlight item…" autocomplete="off">
+      <span class="legend"><i class="sw f0"></i>empty <i class="sw f1"></i>&lt;50% <i class="sw f2"></i>&lt;90% <i class="sw f3"></i>≥90% <i class="sw proc"></i>in process <i class="sw hitsw"></i>match</span>
+    </div>
+    <div class="seg" id="layers" hidden></div>
+    <p class="hint" id="mapHint"></p>
+    <div id="map" class="map"></div>
+  </section>
+
+  <section class="panel" data-panel="moves" hidden>
+    <div class="toolbar">
+      <div class="seg" id="range">
+        <button data-r="1" class="on">Last save</button>
+        <button data-r="3600">1 hour</button>
+        <button data-r="86400">24 hours</button>
+        <button data-r="604800">7 days</button>
+      </div>
+    </div>
+    <div class="cols">
+      <div><h2>Received</h2><ul class="moves" id="movesIn"></ul></div>
+      <div><h2>Withdrawn</h2><ul class="moves" id="movesOut"></ul></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="flags" hidden>
+    <div id="flags"></div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" hidden>
+  <button class="close" id="drawerClose" aria-label="Close">×</button>
+  <div id="drawerBody"></div>
+</aside>
+<div class="tip" id="tip" hidden></div>
+
+<div class="unlock" id="unlock" hidden>
+  <form id="unlockForm" class="unlockcard" autocomplete="off">
+    <div class="mark" aria-hidden="true"></div>
+    <h2>Public Treasury</h2>
+    <p>This dashboard is encrypted. Enter the passphrase you were given.</p>
+    <input id="unlockPass" type="password" placeholder="xxxx-xxxx-xxxx-xxxx-xxxx" spellcheck="false" autocapitalize="off">
+    <label><input id="unlockRemember" type="checkbox" checked> Remember on this device</label>
+    <p class="err" id="unlockErr"></p>
+    <button id="unlockBtn" type="submit">Unlock</button>
+  </form>
+</div>
+
+<script src="app.js?v=4"></script>
+</body>
+</html>
